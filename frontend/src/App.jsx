@@ -3,12 +3,14 @@ import "./App.css";
 import "./Results.css";
 import Results from "./Results";
 import Login from "./login";
+import Dashboard from "./Dashboard";
 
 export default function App() {
   const [image, setImage] = useState(null);
   const [preview, setPreview] = useState("");
   const [showResults, setShowResults] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [showDashboard, setShowDashboard] = useState(false);
   const [message, setMessage] = useState("");
   const fileInput = useRef(null);
 
@@ -55,12 +57,19 @@ export default function App() {
     clearImage();
   }
 
-  // Show the login/signup page
   if (showLogin) {
     return <Login onBack={() => setShowLogin(false)} />;
   }
 
-  // Show the demo results page
+  if (showDashboard) {
+    return (
+      <Dashboard
+        onBack={() => setShowDashboard(false)}
+        onScan={() => setShowDashboard(false)}
+      />
+    );
+  }
+
   if (showResults) {
     return (
       <Results
@@ -84,6 +93,14 @@ export default function App() {
           <a className="nav-link" href="#scanner">
             Leaf Scanner <span>↗</span>
           </a>
+
+          <button
+            className="login-nav-button"
+            type="button"
+            onClick={() => setShowDashboard(true)}
+          >
+            Dashboard
+          </button>
 
           <button
             className="login-nav-button"
@@ -141,9 +158,7 @@ export default function App() {
           <div className="section-heading">
             <span className="section-label">YOUR CROP HEALTH CHECK</span>
             <h2>Let’s look at your leaf</h2>
-            <p>
-              Choose a clear photo of a crop leaf to get started.
-            </p>
+            <p>Choose a clear photo of a crop leaf to get started.</p>
           </div>
 
           <div className="upload-card">
