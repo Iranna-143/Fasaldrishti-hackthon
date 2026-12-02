@@ -1,0 +1,104 @@
+.results-page {
+  min-height: 100vh;
+  background: #f8faf5;
+}
+
+.results-header {
+  padding: 24px 5%;
+  border-bottom: 1px solid #e5ecdf;
+}
+
+.results-header .brand {
+  color: #20372a;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.results-content {
+  max-width: 760px;
+  margin: auto;
+  padding: 50px 24px;
+}
+
+.results-content h1 {
+  margin: 10px 0;
+  color: #245b32;
+  font-size: 38px;
+}
+
+.results-subtitle {
+  margin-bottom: 28px;
+  color: #718073;
+}
+
+.results-image {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  object-fit: contain;
+  background: #eaf1e5;
+}
+
+.result-card {
+  margin-bottom: 20px;
+  padding: 25px;
+  border: 1px solid #e3ebdf;
+  border-radius: 16px;
+  background: white;
+}
+
+.result-card h2 {
+  margin-top: 8px;
+  color: #245b32;
+}
+
+.result-card p,
+.result-card li {
+  color: #68766b;
+  line-height: 1.7;
+}
+
+.result-card li {
+  margin-bottom: 8px;
+}
+
+.result-label {
+  color: #64836a !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.confidence {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  color: #526a57;
+}
+
+.confidence-bar {
+  height: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e8eee5;
+}
+
+.confidence-bar div {
+  width: 87%;
+  height: 100%;
+  border-radius: 20px;
+  background: #57905b;
+}
+
+@media (max-width: 600px) {
+  .results-content {
+    padding: 35px 16px;
+  }
+
+  .results-content h1 {
+    font-size: 30px;
+  }
+}
